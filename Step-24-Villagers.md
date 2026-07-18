@@ -31,11 +31,11 @@
 <div dir="ltr">
 
 ```java
-package net.kaupenjoe.tutorialmod.villager;
+package net.bullettrain.tutorialmod.villager;
 
 import com.google.common.collect.ImmutableSet;
-import net.kaupenjoe.tutorialmod.TutorialMod;
-import net.kaupenjoe.tutorialmod.block.ModBlocks;
+import net.bullettrain.tutorialmod.TutorialMod;
+import net.bullettrain.tutorialmod.block.ModBlocks;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.entity.npc.VillagerProfession;
@@ -86,9 +86,9 @@ public class ModVillagers {
 <div dir="ltr">
 
 ```java
-package net.kaupenjoe.tutorialmod.datagen;
+package net.bullettrain.tutorialmod.datagen;
 
-import net.kaupenjoe.tutorialmod.TutorialMod;
+import net.bullettrain.tutorialmod.TutorialMod;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.PoiTypeTagsProvider;

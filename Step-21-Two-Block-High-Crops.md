@@ -17,7 +17,7 @@
 |---|---|
 | `custom/CornCropBlock.java` | מחלקת Crop מותאמת בגובה 2 |
 | `ModBlocks.java` | רישום `CORN_CROP` |
-| `ModItems.java` | `CORN_SEEDS` + `CORN` |
+| `ModsItems.java` | `CORN_SEEDS` + `CORN` |
 | `ModBlockStateProvider.java` | `makeCornCrop(...)` עם `ConfiguredModel` |
 | `ModItemModelProvider.java` | `simpleItem` לזרעים ותפוח |
 | `ModBlockLootTables.java` | loot table מותאמת לגידול דו-ממדי |
@@ -33,9 +33,9 @@
 <div dir="ltr">
 
 ```java
-package net.kaupenjoe.tutorialmod.block.custom;
+package net.bullettrain.tutorialmod.block.custom;
 
-import net.kaupenjoe.tutorialmod.item.ModItems;
+import net.bullettrain.tutorialmod.item.ModsItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -136,7 +136,7 @@ public class CornCropBlock extends CropBlock {
 
     @Override
     protected ItemLike getBaseSeedId() {
-        return ModItems.CORN_SEEDS.get();
+        return ModsItems.CORN_SEEDS.get();
     }
 
     @Override
@@ -202,8 +202,8 @@ private ConfiguredModel[] cornStates(BlockState state, CropBlock block, String m
 
 ```java
 this.add(ModBlocks.CORN_CROP.get(),
-        block -> createCropDrops(ModBlocks.CORN_CROP.get(), ModItems.CORN.get(),
-                ModItems.CORN_SEEDS.get(), lootitemcondition$builder));
+        block -> createCropDrops(ModBlocks.CORN_CROP.get(), ModsItems.CORN.get(),
+                ModsItems.CORN_SEEDS.get(), lootitemcondition$builder));
 ```
 
 </div>

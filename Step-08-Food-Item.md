@@ -16,7 +16,7 @@
 |---|---|
 | `src/main/java/.../item/ModCreativeModTabs.java` | הוספת `STRAWBERRY` ל-tab |
 | `src/main/java/.../item/ModFoods.java` | **חדש** — הגדרת מאפייני המזון |
-| `src/main/java/.../item/ModItems.java` | רישום `STRAWBERRY` עם `ModFoods.STRAWBERRY` |
+| `src/main/java/.../item/ModsItems.java` | רישום `STRAWBERRY` עם `ModFoods.STRAWBERRY` |
 | `src/main/resources/.../lang/en_us.json` | הוספת שם תצוגה |
 | `src/main/resources/.../models/item/strawberry.json` | **חדש** |
 | `src/main/resources/.../textures/item/strawberry.png` | **חדש** |
@@ -28,7 +28,7 @@
 <div dir="ltr">
 
 ```java
-package net.kaupenjoe.tutorialmod.item;
+package net.bullettrain.tutorialmod.item;
 
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -55,12 +55,12 @@ public class ModFoods {
 
 ---
 
-## עדכון ModItems.java
+## עדכון ModsItems.java
 
 <div dir="ltr">
 
 ```java
-import net.kaupenjoe.tutorialmod.item.ModFoods;
+import net.bullettrain.tutorialmod.item.ModFoods;
 // ...
 
 public static final RegistryObject<Item> STRAWBERRY = ITEMS.register("strawberry",
@@ -81,7 +81,7 @@ public static final RegistryObject<Item> STRAWBERRY = ITEMS.register("strawberry
 <div dir="ltr">
 
 ```java
-pOutput.accept(ModItems.STRAWBERRY.get());
+pOutput.accept(ModsItems.STRAWBERRY.get());
 ```
 
 </div>
@@ -89,7 +89,7 @@ pOutput.accept(ModItems.STRAWBERRY.get());
 
 | שורה | הסבר |
 |---|---|
-| `pOutput.accept(ModItems.STRAWBERRY.get());` | מוסיף את ה-Strawberry ל-Creative Tab |
+| `pOutput.accept(ModsItems.STRAWBERRY.get());` | מוסיף את ה-Strawberry ל-Creative Tab |
 
 ---
 

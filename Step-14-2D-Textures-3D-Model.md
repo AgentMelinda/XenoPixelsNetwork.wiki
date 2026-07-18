@@ -15,7 +15,7 @@
 
 | קבצים חדשים/ששונו | תיאור |
 |---|---|
-| `ModItems.java` | הוספת `SAPPHIRE_STAFF` |
+| `ModsItems.java` | הוספת `SAPPHIRE_STAFF` |
 | `sapphire_staff.json` | מודל פריט עם `separate_transforms` |
 | `sapphire_staff_2d.json` | מודל GUI פשוט (2D) |
 | `sapphire_staff_3d.json` | מודל Blockbench תלת-ממדי |
@@ -24,7 +24,7 @@
 
 ---
 
-## קוד חדש ב-`ModItems.java`
+## קוד חדש ב-`ModsItems.java`
 
 <div dir="ltr">
 

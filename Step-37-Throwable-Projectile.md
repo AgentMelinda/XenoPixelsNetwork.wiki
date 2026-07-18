@@ -11,7 +11,7 @@
 | `item/custom/DiceItem.java` | הפריט שזורק את הקליע |
 | `entity/custom/DiceProjectileEntity.java` | הישות הנזרקת |
 | `block/custom/DiceBlock.java` | בלוק בעל מצב רנדומלי (מספר 1-6) |
-| `entity/ModEntities.java` + `block/ModBlocks.java` + `item/ModItems.java` + `ModCreativeModTabs.java` | רישום הישות, הבלוק והפריט |
+| `entity/ModEntities.java` + `block/ModBlocks.java` + `item/ModsItems.java` + `ModCreativeModTabs.java` | רישום הישות, הבלוק והפריט |
 | `TutorialMod.java` + `ModEventBusClientEvents` | רישום רינדורר (`ThrownItemRenderer`) |
 
 > המודלים (`dice_1`..`dice_6`), ה-blockstates, ה-lang והמרקמים נוצרים אוטומטית ע"י ה-Data Generator.
@@ -69,7 +69,7 @@ public class DiceProjectileEntity extends ThrowableItemProjectile {
     public DiceProjectileEntity(Level pLevel, LivingEntity livingEntity) { super(ModEntities.DICE_PROJECTILE.get(), livingEntity, pLevel); }
 
     @Override
-    protected Item getDefaultItem() { return ModItems.DICE.get(); }
+    protected Item getDefaultItem() { return ModsItems.DICE.get(); }
 
     @Override
     protected void onHitBlock(BlockHitResult pResult) {

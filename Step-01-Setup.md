@@ -137,19 +137,19 @@ org.gradle.daemon=false
 
 minecraft_version=1.20.1
 minecraft_version_range=[1.20.1,1.21)
-forge_version=47.0.19
+forge_version=47.4.10
 forge_version_range=[47,)
 loader_version_range=[47,)
 mapping_channel=parchment
-mapping_version=2023.06.26-1.20.1
+mapping_version=2023.09.03-1.20.1
 
 mod_id=tutorialmod
 mod_name=Tutorial Mod
 mod_license=MIT
 mod_version=0.1-1.20.1
-mod_group_id=net.kaupenjoe.tutorialmod
-mod_authors=Kaupenjoe
-mod_description=This is a Tutorialmod made by Kaupenjoe :)
+mod_group_id=net.bullettrain.tutorialmod
+mod_authors=bullettrain
+mod_description=This is a Tutorialmod made by bullettrain :)
 ```
 
 </div>
@@ -159,10 +159,10 @@ mod_description=This is a Tutorialmod made by Kaupenjoe :)
 |---|---|
 | `org.gradle.jvmargs=-Xmx3G` | מקצה 3GB זיכרון ל-Gradle (נדרש לניתוח Minecraft) |
 | `minecraft_version=1.20.1` | גרסת Minecraft שאליה פונים |
-| `forge_version=47.0.19` | גרסת Forge המתאימה ל-MC 1.20.1 |
+| `forge_version=47.4.10` | גרסת Forge המתאימה ל-MC 1.20.1 |
 | `mapping_channel=parchment` | משתמש במיפויים ידידותיים של ParchmentMC |
 | `mod_id=tutorialmod` | המזהה הייחודי של המוד (lowercase, בלי רווחים) |
-| `mod_group_id=net.kaupenjoe.tutorialmod` | החבילה הבסיסית של קוד ה-Java |
+| `mod_group_id=net.bullettrain.tutorialmod` | החבילה הבסיסית של קוד ה-Java |
 | `mod_version=0.1-1.20.1` | גרסת המוד — SemVer |
 | `mod_license=MIT` | רישיון הקוד |
 
@@ -202,7 +202,7 @@ plugins {
 <div dir="ltr">
 
 ```java
-package net.kaupenjoe.tutorialmod;
+package net.bullettrain.tutorialmod;
 
 import com.mojang.logging.LogUtils;
 import net.minecraftforge.api.distmarker.Dist;
@@ -249,7 +249,7 @@ public class TutorialMod {
 
 | שורה | הסבר |
 |---|---|
-| `package net.kaupenjoe.tutorialmod;` | חבילת ה-Java של המוד — כל הקבצים נמצאים תחתיה |
+| `package net.bullettrain.tutorialmod;` | חבילת ה-Java של המוד — כל הקבצים נמצאים תחתיה |
 | `@Mod(TutorialMod.MOD_ID)` | ה-annotation שמסמלת למשחק שזוהי נקודת הכניסה של המוד |
 | `public static final String MOD_ID = "tutorialmod";` | המזהה הייחודי של המוד — חייב להתאים ל-`modId` ב-mods.toml |
 | `public static final Logger LOGGER = LogUtils.getLogger();` | לוגר לשימוש בדיבאג (debug) — מומלץ להשתמש בו במקום `System.out.println` |

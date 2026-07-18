@@ -30,9 +30,9 @@
 <div dir="ltr">
 
 ```java
-package net.kaupenjoe.tutorialmod.sound;
+package net.bullettrain.tutorialmod.sound;
 
-import net.kaupenjoe.tutorialmod.TutorialMod;
+import net.bullettrain.tutorialmod.TutorialMod;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraftforge.common.util.ForgeSoundType;

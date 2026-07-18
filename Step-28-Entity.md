@@ -18,7 +18,7 @@
 | `entity/animations/ModAnimationDefinitions.java` | הגדרות אנימציה (עמידה, הליכה) |
 | `event/ModEventBusEvents.java` | רישום תכונות (Attributes) היצור |
 | `event/ModEventBusClientEvents.java` | רישום שכבת המודל בצד הלקוח |
-| `item/ModItems.java` + `ModCreativeModTabs.java` | ביצת ה-Spawn של הקרנף |
+| `item/ModsItems.java` + `ModCreativeModTabs.java` | ביצת ה-Spawn של הקרנף |
 | `TutorialMod.java` | חיבור ה-Entities ורישום הרינדורר |
 
 ---
@@ -28,10 +28,10 @@
 <div dir="ltr">
 
 ```java
-package net.kaupenjoe.tutorialmod.entity;
+package net.bullettrain.tutorialmod.entity;
 
-import net.kaupenjoe.tutorialmod.TutorialMod;
-import net.kaupenjoe.tutorialmod.entity.custom.RhinoEntity;
+import net.bullettrain.tutorialmod.TutorialMod;
+import net.bullettrain.tutorialmod.entity.custom.RhinoEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraftforge.eventbus.api.IEventBus;

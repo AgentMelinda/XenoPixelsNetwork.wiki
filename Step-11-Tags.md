@@ -26,9 +26,9 @@ procedural blocks ו-items לקבוצות עם משמעות משחקית.
 <div dir="ltr">
 
 ```java
-package net.kaupenjoe.tutorialmod.util;
+package net.bullettrain.tutorialmod.util;
 
-import net.kaupenjoe.tutorialmod.TutorialMod;
+import net.bullettrain.tutorialmod.TutorialMod;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
@@ -72,7 +72,7 @@ public class ModTags {
 <div dir="ltr">
 
 ```java
-import net.kaupenjoe.tutorialmod.util.ModTags;
+import net.bullettrain.tutorialmod.util.ModTags;
 // ...
 
 private boolean isValuableBlock(BlockState state) {

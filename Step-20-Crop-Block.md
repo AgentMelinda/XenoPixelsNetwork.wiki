@@ -17,7 +17,7 @@
 |---|---|
 | `custom/StrawberryCropBlock.java` | מחלקת Crop מותאמת |
 | `ModBlocks.java` | רישום `STRAWBERRY_CROP` |
-| `ModItems.java` | `STRAWBERRY_SEEDS` כ-`ItemNameBlockItem` |
+| `ModsItems.java` | `STRAWBERRY_SEEDS` כ-`ItemNameBlockItem` |
 | `item/ModFoods.java` | מאפייני מזון ל-`STRAWBERRY` |
 | `ModBlockStateProvider.java` | `makeStrawberryCrop(...)` עם `ConfiguredModel` |
 | `ModItemModelProvider.java` | `simpleItem` לזרעים |
@@ -34,9 +34,9 @@
 <div dir="ltr">
 
 ```java
-package net.kaupenjoe.tutorialmod.block.custom;
+package net.bullettrain.tutorialmod.block.custom;
 
-import net.kaupenjoe.tutorialmod.item.ModItems;
+import net.bullettrain.tutorialmod.item.ModsItems;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
@@ -55,7 +55,7 @@ public class StrawberryCropBlock extends CropBlock {
 
     @Override
     protected ItemLike getBaseSeedId() {
-        return ModItems.STRAWBERRY_SEEDS.get();
+        return ModsItems.STRAWBERRY_SEEDS.get();
     }
 
     @Override
@@ -109,7 +109,7 @@ public static final RegistryObject<Block> STRAWBERRY_CROP = BLOCKS.register("str
 
 ---
 
-## קוד חדש ב-`ModItems.java`
+## קוד חדש ב-`ModsItems.java`
 
 <div dir="ltr">
 
@@ -186,8 +186,8 @@ LootItemCondition.Builder lootitemcondition$builder = LootItemBlockStateProperty
         .hasBlockStateProperties(ModBlocks.STRAWBERRY_CROP.get())
         .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(StrawberryCropBlock.AGE, 5));
 
-this.add(ModBlocks.STRAWBERRY_CROP.get(), createCropDrops(ModBlocks.STRAWBERRY_CROP.get(), ModItems.STRAWBERRY.get(),
-        ModItems.STRAWBERRY_SEEDS.get(), lootitemcondition$builder));
+this.add(ModBlocks.STRAWBERRY_CROP.get(), createCropDrops(ModBlocks.STRAWBERRY_CROP.get(), ModsItems.STRAWBERRY.get(),
+        ModsItems.STRAWBERRY_SEEDS.get(), lootitemcondition$builder));
 ```
 
 </div>

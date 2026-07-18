@@ -34,7 +34,7 @@
 <div dir="ltr">
 
 ```java
-package net.kaupenjoe.tutorialmod.loot;
+package net.bullettrain.tutorialmod.loot;
 
 import com.google.common.base.Suppliers;
 import com.mojang.serialization.Codec;
@@ -101,10 +101,10 @@ public class AddItemModifier extends LootModifier {
 <div dir="ltr">
 
 ```java
-package net.kaupenjoe.tutorialmod.loot;
+package net.bullettrain.tutorialmod.loot;
 
 import com.mojang.serialization.Codec;
-import net.kaupenjoe.tutorialmod.TutorialMod;
+import net.bullettrain.tutorialmod.TutorialMod;
 import net.minecraftforge.common.loot.IGlobalLootModifier;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -140,11 +140,11 @@ public class ModLootModifiers {
 <div dir="ltr">
 
 ```java
-package net.kaupenjoe.tutorialmod.datagen;
+package net.bullettrain.tutorialmod.datagen;
 
-import net.kaupenjoe.tutorialmod.TutorialMod;
-import net.kaupenjoe.tutorialmod.item.ModItems;
-import net.kaupenjoe.tutorialmod.loot.AddItemModifier;
+import net.bullettrain.tutorialmod.TutorialMod;
+import net.bullettrain.tutorialmod.item.ModsItems;
+import net.bullettrain.tutorialmod.loot.AddItemModifier;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Blocks;
@@ -163,13 +163,13 @@ public class ModGlobalLootModifiersProvider extends GlobalLootModifierProvider {
     protected void start() {
         add("pine_cone_from_grass", new AddItemModifier(new LootItemCondition[] {
                 LootItemBlockStatePropertyCondition.hasBlockStateProperties(Blocks.GRASS).build(),
-                LootItemRandomChanceCondition.randomChance(0.35f).build()}, ModItems.PINE_CONE.get()));
+                LootItemRandomChanceCondition.randomChance(0.35f).build()}, ModsItems.PINE_CONE.get()));
 
         add("pine_cone_from_creeper", new AddItemModifier(new LootItemCondition[] {
-                new LootTableIdCondition.Builder(new ResourceLocation("entities/creeper")).build() }, ModItems.PINE_CONE.get()));
+                new LootTableIdCondition.Builder(new ResourceLocation("entities/creeper")).build() }, ModsItems.PINE_CONE.get()));
 
         add("metal_detector_from_jungle_temples", new AddItemModifier(new LootItemCondition[] {
-                new LootTableIdCondition.Builder(new ResourceLocation("chests/jungle_temple")).build() }, ModItems.METAL_DETECTOR.get()));
+                new LootTableIdCondition.Builder(new ResourceLocation("chests/jungle_temple")).build() }, ModsItems.METAL_DETECTOR.get()));
     }
 }
 ```
@@ -198,7 +198,7 @@ public TutorialMod() {
 
     ModCreativeModTabs.register(modEventBus);
 
-    ModItems.register(modEventBus);
+    ModsItems.register(modEventBus);
     ModBlocks.register(modEventBus);
 
     ModLootModifiers.register(modEventBus);

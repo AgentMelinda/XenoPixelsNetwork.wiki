@@ -16,7 +16,7 @@
 | קובץ | שינוי |
 |---|---|
 | `src/main/java/.../item/ModCreativeModTabs.java` | הוספת `PINE_CONE` ל-tab |
-| `src/main/java/.../item/ModItems.java` | רישום `PINE_CONE` עם `FuelItem` ו-burnTime 400 |
+| `src/main/java/.../item/ModsItems.java` | רישום `PINE_CONE` עם `FuelItem` ו-burnTime 400 |
 | `src/main/java/.../item/custom/FuelItem.java` | **חדש** — מחלקת הפריט עם לוגיקת דלק |
 | `src/main/resources/.../lang/en_us.json` | הוספת שם תצוגה |
 | `src/main/resources/.../models/item/pine_cone.json` | **חדש** |
@@ -29,7 +29,7 @@
 <div dir="ltr">
 
 ```java
-package net.kaupenjoe.tutorialmod.item.custom;
+package net.bullettrain.tutorialmod.item.custom;
 
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -69,12 +69,12 @@ public class FuelItem extends Item {
 
 ---
 
-## עדכון ModItems.java
+## עדכון ModsItems.java
 
 <div dir="ltr">
 
 ```java
-import net.kaupenjoe.tutorialmod.item.custom.FuelItem;
+import net.bullettrain.tutorialmod.item.custom.FuelItem;
 // ...
 
 public static final RegistryObject<Item> PINE_CONE = ITEMS.register("pine_cone",

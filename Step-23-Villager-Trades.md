@@ -29,11 +29,11 @@
 <div dir="ltr">
 
 ```java
-package net.kaupenjoe.tutorialmod.event;
+package net.bullettrain.tutorialmod.event;
 
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
-import net.kaupenjoe.tutorialmod.TutorialMod;
-import net.kaupenjoe.tutorialmod.item.ModItems;
+import net.bullettrain.tutorialmod.TutorialMod;
+import net.bullettrain.tutorialmod.item.ModsItems;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.item.EnchantedBookItem;
@@ -61,19 +61,19 @@ public class ModEvents {
             // Level 1
             trades.get(1).add((pTrader, pRandom) -> new MerchantOffer(
                     new ItemStack(Items.EMERALD, 2),
-                    new ItemStack(ModItems.STRAWBERRY.get(), 12),
+                    new ItemStack(ModsItems.STRAWBERRY.get(), 12),
                     10, 8, 0.02f));
 
             // Level 2
             trades.get(2).add((pTrader, pRandom) -> new MerchantOffer(
                     new ItemStack(Items.EMERALD, 5),
-                    new ItemStack(ModItems.CORN.get(), 6),
+                    new ItemStack(ModsItems.CORN.get(), 6),
                     5, 9, 0.035f));
 
             // Level 3
             trades.get(3).add((pTrader, pRandom) -> new MerchantOffer(
                     new ItemStack(Items.GOLD_INGOT, 8),
-                    new ItemStack(ModItems.CORN_SEEDS.get(), 2),
+                    new ItemStack(ModsItems.CORN_SEEDS.get(), 2),
                     2, 12, 0.075f));
         }
 
@@ -96,12 +96,12 @@ public class ModEvents {
 
         genericTrades.add((pTrader, pRandom) -> new MerchantOffer(
                 new ItemStack(Items.EMERALD, 12),
-                new ItemStack(ModItems.SAPPHIRE_BOOTS.get(), 1),
+                new ItemStack(ModsItems.SAPPHIRE_BOOTS.get(), 1),
                 3, 2, 0.2f));
 
         rareTrades.add((pTrader, pRandom) -> new MerchantOffer(
                 new ItemStack(Items.EMERALD, 24),
-                new ItemStack(ModItems.METAL_DETECTOR.get(), 1),
+                new ItemStack(ModsItems.METAL_DETECTOR.get(), 1),
                 2, 12, 0.15f));
     }
 }

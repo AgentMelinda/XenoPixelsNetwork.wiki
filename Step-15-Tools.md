@@ -15,7 +15,7 @@
 | קבצים חדשים/ששונו | תיאור |
 |---|---|
 | `ModToolTiers.java` | מחלקת Tier חדשה ל-Sapphire |
-| `ModItems.java` | 5 כלי sapphire חדשים |
+| `ModsItems.java` | 5 כלי sapphire חדשים |
 | `ModItemModelProvider.java` | `handheldItem(...)` למודלי כלים |
 | `ModBlockTagGenerator.java` | תגית `needs_sapphire_tool` |
 | `ModTags.java` | `NEEDS_SAPPHIRE_TOOL` |
@@ -29,10 +29,10 @@
 <div dir="ltr">
 
 ```java
-package net.kaupenjoe.tutorialmod.item;
+package net.bullettrain.tutorialmod.item;
 
-import net.kaupenjoe.tutorialmod.TutorialMod;
-import net.kaupenjoe.tutorialmod.util.ModTags;
+import net.bullettrain.tutorialmod.TutorialMod;
+import net.bullettrain.tutorialmod.util.ModTags;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.Tiers;
@@ -45,7 +45,7 @@ import java.util.List;
 public class ModToolTiers {
     public static final Tier SAPPHIRE = TierSortingRegistry.registerTier(
             new ForgeTier(5, 1500, 5f, 4f, 25,
-                    ModTags.Blocks.NEEDS_SAPPHIRE_TOOL, () -> Ingredient.of(ModItems.SAPPHIRE.get())),
+                    ModTags.Blocks.NEEDS_SAPPHIRE_TOOL, () -> Ingredient.of(ModsItems.SAPPHIRE.get())),
             new ResourceLocation(TutorialMod.MOD_ID, "sapphire"), List.of(Tiers.NETHERITE), List.of());
 }
 ```
@@ -57,14 +57,14 @@ public class ModToolTiers {
 |---|---|
 | `new ForgeTier(5, 1500, 5f, 4f, 25, ...)` | 5=רמת עריכת 블וקים, 1500=נשאיות, 5f=מהירות כריתת בלוקים, 4f=נזק לכלי, 25=הסת curses |
 | `ModTags.Blocks.NEEDS_SAPPHIRE_TOOL` | תגית הבלוקים שדורשים כלי Sapphire |
-| `() -> Ingredient.of(ModItems.SAPPHIRE.get())` | חומרי תיקון — ניתן לתקן כלי Sapphire ב-Sapphire |
+| `() -> Ingredient.of(ModsItems.SAPPHIRE.get())` | חומרי תיקון — ניתן לתקן כלי Sapphire ב-Sapphire |
 | `TierSortingRegistry.registerTier(...)` | רושם את ה-Tier כך שהמשחק יודע לסדר lui |
 | `List.of(Tiers.NETHERITE)` | Sapphire טוענת **אחרי** Netherite בסדר ה-tier |
 | `List.of()` | אין טיירים שלפני Sapphire |
 
 ---
 
-## קוד חדש ב-`ModItems.java`
+## קוד חדש ב-`ModsItems.java`
 
 <div dir="ltr">
 
@@ -103,11 +103,11 @@ public static final RegistryObject<Item> SAPPHIRE_HOE = ITEMS.register("sapphire
 protected void registerModels() {
     // ... קוד קודם ...
 
-    handheldItem(ModItems.SAPPHIRE_SWORD);
-    handheldItem(ModItems.SAPPHIRE_PICKAXE);
-    handheldItem(ModItems.SAPPHIRE_AXE);
-    handheldItem(ModItems.SAPPHIRE_SHOVEL);
-    handheldItem(ModItems.SAPPHIRE_HOE);
+    handheldItem(ModsItems.SAPPHIRE_SWORD);
+    handheldItem(ModsItems.SAPPHIRE_PICKAXE);
+    handheldItem(ModsItems.SAPPHIRE_AXE);
+    handheldItem(ModsItems.SAPPHIRE_SHOVEL);
+    handheldItem(ModsItems.SAPPHIRE_HOE);
 }
 
 private ItemModelBuilder handheldItem(RegistryObject<Item> item) {

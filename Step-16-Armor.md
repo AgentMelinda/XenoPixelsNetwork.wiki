@@ -7,7 +7,7 @@
 
 > 💡 כדי ליצור שריון מותאם אנו צריכים:
 > 1. מחלקת Armor Material (`ModArmorMaterials`)
-> 2. רישום הפריטים ב-`ModItems`
+> 2. רישום הפריטים ב-`ModsItems`
 > 3. יצירת מודלים מותאמת עם trim supports
 
 ---
@@ -17,7 +17,7 @@
 | קבצים חדשים/ששונו | תיאור |
 |---|---|
 | `ModArmorMaterials.java` | מחלקת ArmorMaterial חדשה |
-| `ModItems.java` | 4 פריטי שריון חדשים |
+| `ModsItems.java` | 4 פריטי שריון חדשים |
 | `ModItemModelProvider.java` | `trimmedArmorItem(...)` עם trim supports |
 | `en_us.json` | שמות הפריטי שריון |
 | `textures/item/` | 4 טקסטורות שריון |
@@ -30,9 +30,9 @@
 <div dir="ltr">
 
 ```java
-package net.kaupenjoe.tutorialmod.item;
+package net.bullettrain.tutorialmod.item;
 
-import net.kaupenjoe.tutorialmod.TutorialMod;
+import net.bullettrain.tutorialmod.TutorialMod;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ArmorItem;
@@ -43,7 +43,7 @@ import java.util.function.Supplier;
 
 public enum ModArmorMaterials implements ArmorMaterial {
     SAPPHIRE("sapphire", 26, new int[]{ 5, 7, 5, 4 }, 25,
-            SoundEvents.ARMOR_EQUIP_GOLD, 1f, 0f, () -> Ingredient.of(ModItems.SAPPHIRE.get()));
+            SoundEvents.ARMOR_EQUIP_GOLD, 1f, 0f, () -> Ingredient.of(ModsItems.SAPPHIRE.get()));
 
     private final String name;
     private final int durabilityMultiplier;
@@ -126,7 +126,7 @@ public enum ModArmorMaterials implements ArmorMaterial {
 
 ---
 
-## קוד חדש ב-`ModItems.java`
+## קוד חדש ב-`ModsItems.java`
 
 <div dir="ltr">
 
@@ -174,10 +174,10 @@ static {
 
 // ...
 
-trimmedArmorItem(ModItems.SAPPHIRE_HELMET);
-trimmedArmorItem(ModItems.SAPPHIRE_CHESTPLATE);
-trimmedArmorItem(ModItems.SAPPHIRE_LEGGINGS);
-trimmedArmorItem(ModItems.SAPPHIRE_BOOTS);
+trimmedArmorItem(ModsItems.SAPPHIRE_HELMET);
+trimmedArmorItem(ModsItems.SAPPHIRE_CHESTPLATE);
+trimmedArmorItem(ModsItems.SAPPHIRE_LEGGINGS);
+trimmedArmorItem(ModsItems.SAPPHIRE_BOOTS);
 ```
 
 </div>

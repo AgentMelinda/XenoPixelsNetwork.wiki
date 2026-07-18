@@ -14,9 +14,9 @@
 
 | קובץ | שינוי |
 |---|---|
-| `src/main/java/.../TutorialMod.java` | הוספת ייבוא ורישום `ModItems` |
+| `src/main/java/.../TutorialMod.java` | הוספת ייבוא ורישום `ModsItems` |
 | `src/main/java/.../item/ModCreativeModTabs.java` | הוספת `METAL_DETECTOR` ל-tab |
-| `src/main/java/.../item/ModItems.java` | רישום `METAL_DETECTOR` עם durability 100 |
+| `src/main/java/.../item/ModsItems.java` | רישום `METAL_DETECTOR` עם durability 100 |
 | `src/main/java/.../item/custom/MetalDetectorItem.java` | **חדש** — מחלקת הפריט עם לוגיקה מותאמת |
 | `src/main/resources/.../lang/en_us.json` | הוספת שם תצוגה |
 | `src/main/resources/.../models/item/metal_detector.json` | **חדש** |
@@ -24,12 +24,12 @@
 
 ---
 
-## מחלקת ModItems.java — עדכון
+## מחלקת ModsItems.java — עדכון
 
 <div dir="ltr">
 
 ```java
-import net.kaupenjoe.tutorialmod.item.custom.MetalDetectorItem;
+import net.bullettrain.tutorialmod.item.custom.MetalDetectorItem;
 // ...
 
 public static final RegistryObject<Item> METAL_DETECTOR = ITEMS.register("metal_detector",
@@ -41,7 +41,7 @@ public static final RegistryObject<Item> METAL_DETECTOR = ITEMS.register("metal_
 
 | שורה | הסבר |
 |---|---|
-| `import net.kaupenjoe.tutorialmod.item.custom.MetalDetectorItem;` | מייבא את מחלקת הפריט המותאמת |
+| `import net.bullettrain.tutorialmod.item.custom.MetalDetectorItem;` | מייבא את מחלקת הפריט המותאמת |
 | `new Item.Properties().durability(100)` | מגדיר שהפריט יש לו 100 שימושים לפני שהוא נשבר |
 
 ---
@@ -51,7 +51,7 @@ public static final RegistryObject<Item> METAL_DETECTOR = ITEMS.register("metal_
 <div dir="ltr">
 
 ```java
-package net.kaupenjoe.tutorialmod.item.custom;
+package net.bullettrain.tutorialmod.item.custom;
 
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.BlockPos;
@@ -71,29 +71,29 @@ public class MetalDetectorItem extends Item {
 
     @Override
     public InteractionResult useOn(UseOnContext pContext) {
-        if(!pContext.getLevel().isClientSide()) {
+        if (!pContext.getLevel().isClientSide()) {
             BlockPos positionClicked = pContext.getClickedPos();
             Player player = pContext.getPlayer();
             boolean foundBlock = false;
 
-            for(int i = 0; i <= positionClicked.getY() + 64; i++) {
+            for (int i = 0; i <= positionClicked.getY() + 64; i++) {
                 BlockState state = pContext.getLevel().getBlockState(positionClicked.below(i));
 
-                if (isValuableBlock(state)) {
+                if (isValueableBlock(state)) {
                     outputValuableCoordinates(positionClicked.below(i), player, state.getBlock());
                     foundBlock = true;
+
                     break;
                 }
             }
 
             if(!foundBlock) {
-                player.sendSystemMessage(Component.literal("No valuables Found!"));
+                player.sendSystemMessage(Component.literal("No valuables found"));
             }
+
+            pContext.getItemInHand().hurtAndBreak(1, pContext.getPlayer(),
+                    Player -> player.broadcastBreakEvent(player.getUsedItemHand()));
         }
-
-        pContext.getItemInHand().hurtAndBreak(1, pContext.getPlayer(),
-                player -> player.broadcastBreakEvent(player.getUsedItemHand()));
-
         return InteractionResult.SUCCESS;
     }
 
@@ -102,7 +102,7 @@ public class MetalDetectorItem extends Item {
                 "(" + blockPos.getX() + ", " + blockPos.getY() + "," + blockPos.getZ() + ")"));
     }
 
-    private boolean isValuableBlock(BlockState state) {
+    private boolean isValueableBlock(BlockState state) {
         return state.is(Blocks.IRON_ORE) || state.is(Blocks.DIAMOND_ORE);
     }
 }
@@ -120,7 +120,7 @@ public class MetalDetectorItem extends Item {
 | `for(int i = 0; i <= positionClicked.getY() + 64; i++)` | סורק עד 64 בלוקים למטה |
 | `positionClicked.below(i)` | קואורדינטת הבלוק `i` בלוקים מתחת |
 | `getBlockState(...)` | מקבל את מצב הבלוק במיקום הזה |
-| `isValuableBlock(state)` | בודק אם זה עופרת יקרה |
+| `isValueableBlock(state)` | בודק אם זה עופרת יקרה |
 | `outputValuableCoordinates(...)` | שולח הודעה לשחקן עם הקואורדינטות |
 | `player.sendSystemMessage(...)` | מציג הודעת chat לשחקן |
 | `I18n.get(block.getDescriptionId())` | מתרגם את שם הבלוק לפי קובץ ה-lang |

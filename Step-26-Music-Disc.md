@@ -15,7 +15,7 @@
 
 | קבצים חדשים/ששונו | תיאור |
 |---|---|
-| `ModItems.java` | `BAR_BRAWL_MUSIC_DISC` |
+| `ModsItems.java` | `BAR_BRAWL_MUSIC_DISC` |
 | `sound/ModSounds.java` | `BAR_BRAWL` SoundEvent |
 | `ModItemModelProvider.java` | `simpleItem` לתקליט |
 | `ModItemTagGenerator.java` | תגיות `creeper_drop_music_discs` + `music_discs` |
@@ -26,7 +26,7 @@
 
 ---
 
-## קוד חדש ב-`ModItems.java`
+## קוד חדש ב-`ModsItems.java`
 
 <div dir="ltr">
 
@@ -94,9 +94,9 @@ public static final RegistryObject<SoundEvent> BAR_BRAWL = registerSoundEvents("
 
 ```java
 this.tag(ItemTags.CREEPER_DROP_MUSIC_DISCS)
-        .add(ModItems.BAR_BRAWL_MUSIC_DISC.get());
+        .add(ModsItems.BAR_BRAWL_MUSIC_DISC.get());
 this.tag(ItemTags.MUSIC_DISCS)
-        .add(ModItems.BAR_BRAWL_MUSIC_DISC.get());
+        .add(ModsItems.BAR_BRAWL_MUSIC_DISC.get());
 ```
 
 </div>

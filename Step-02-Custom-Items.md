@@ -14,9 +14,9 @@
 
 | קובץ | שינוי |
 |---|---|
-| `src/main/java/.../TutorialMod.java` | רישום `ModCreativeModTabs` ו-`ModItems`; הוספת פריטים ל-tab |
+| `src/main/java/.../TutorialMod.java` | רישום `ModCreativeModTabs` ו-`ModsItems`; הוספת פריטים ל-tab |
 | `src/main/java/.../item/ModCreativeModTabs.java` | **חדש** — רישום של Creative Mode Tab |
-| `src/main/java/.../item/ModItems.java` | **חדש** — רישום הפריטים SAPPHIRE ו-RAW_SAPPHIRE |
+| `src/main/java/.../item/ModsItems.java` | **חדש** — רישום הפריטים SAPPHIRE ו-RAW_SAPPHIRE |
 | `src/main/resources/assets/tutorialmod/lang/en_us.json` | **חדש** — שמות תצוגה לפריטים ול-tab |
 | `src/main/resources/.../models/item/sapphire.json` | **חדש** — model לפריט Sapphire |
 | `src/main/resources/.../models/item/raw_sapphire.json` | **חדש** — model לפריט Raw Sapphire |
@@ -29,11 +29,11 @@
 <div dir="ltr">
 
 ```java
-package net.kaupenjoe.tutorialmod;
+package net.bullettrain.tutorialmod;
 
 import com.mojang.logging.LogUtils;
-import net.kaupenjoe.tutorialmod.item.ModCreativeModTabs;
-import net.kaupenjoe.tutorialmod.item.ModItems;
+import net.bullettrain.tutorialmod.item.ModCreativeModTabs;
+import net.bullettrain.tutorialmod.item.ModsItems;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
@@ -55,8 +55,9 @@ public class TutorialMod {
     public TutorialMod() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
-        ModCreativeModTabs.register(modEventBus);
-        ModItems.register(modEventBus);
+        // סדר הרישום במוד שלנו (bullettrain):
+        ModsItems.register(modEventBus);          // -- mods item register
+        ModCreativeModTabs.register(modEventBus); // -- creative tab register
 
         modEventBus.addListener(this::commonSetup);
         MinecraftForge.EVENT_BUS.register(this);
@@ -67,8 +68,8 @@ public class TutorialMod {
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if(event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
-            event.accept(ModItems.SAPPHIRE);
-            event.accept(ModItems.RAW_SAPPHIRE);
+            event.accept(ModsItems.SAPPHIRE);
+            event.accept(ModsItems.RAW_SAPPHIRE);
         }
     }
 
@@ -88,14 +89,14 @@ public class TutorialMod {
 
 | שורה | הסבר |
 |---|---|
-| `import net.kaupenjoe.tutorialmod.item.ModCreativeModTabs;` | מייבא את מחלקת ה-Tabs כדי לרשום אותה ב-event bus |
-| `import net.kaupenjoe.tutorialmod.item.ModItems;` | מייבא את מחלקת הפריטים כדי לרשום אותם |
+| `import net.bullettrain.tutorialmod.item.ModCreativeModTabs;` | מייבא את מחלקת ה-Tabs כדי לרשום אותה ב-event bus |
+| `import net.bullettrain.tutorialmod.item.ModsItems;` | מייבא את מחלקת הפריטים כדי לרשום אותם |
 | `import net.minecraft.world.item.CreativeModeTabs;` | מייבא את ה-enums של ה-Creative Tabs של Minecraft |
+| `ModsItems.register(modEventBus);` | רושם את כל הפריטים לאוטובוס (שם המחלקה במוד שלנו: **ModsItems** עם s) |
 | `ModCreativeModTabs.register(modEventBus);` | רושם את ה-Tab לאוטובוס האירועים של המוד |
-| `ModItems.register(modEventBus);` | רושם את כל הפריטים לאוטובוס האירועים |
 | `if(event.getTabKey() == CreativeModeTabs.INGREDIENTS)` | בודק אם האירוע הוא עבור ה-tab שלIngredients |
-| `event.accept(ModItems.SAPPHIRE);` | מוסיף את פריט ה-Sapphire ל-tab |
-| `event.accept(ModItems.RAW_SAPPHIRE);` | מוסיף את פריט ה-Raw Sapphire ל-tab |
+| `event.accept(ModsItems.SAPPHIRE);` | מוסיף את פריט ה-Sapphire ל-tab |
+| `event.accept(ModsItems.RAW_SAPPHIRE);` | מוסיף את פריט ה-Raw Sapphire ל-tab |
 
 ---
 
@@ -104,14 +105,14 @@ public class TutorialMod {
 <div dir="ltr">
 
 ```java
-package net.kaupenjoe.tutorialmod.item;
+package net.bullettrain.tutorialmod.item;
 
-import net.kaupenjoe.tutorialmod.TutorialMod;
+import net.bullettrain.tutorialmod.TutorialMod;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
+
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
@@ -121,12 +122,11 @@ public class ModCreativeModTabs {
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, TutorialMod.MOD_ID);
 
     public static final RegistryObject<CreativeModeTab> TUTORIAL_TAB = CREATIVE_MODE_TABS.register("tutorial_tab",
-            () -> CreativeModeTab.builder().icon(() -> new ItemStack(ModItems.SAPPHIRE.get()))
+            () -> CreativeModeTab.builder().icon(() -> new ItemStack(ModsItems.SAPPHIRE.get()))
                     .title(Component.translatable("creativetab.tutorial_tab"))
                     .displayItems((pParameters, pOutput) -> {
-                        pOutput.accept(ModItems.SAPPHIRE.get());
-                        pOutput.accept(ModItems.RAW_SAPPHIRE.get());
-                        pOutput.accept(Items.DIAMOND);
+                        pOutput.accept(ModsItems.SAPPHIRE.get());
+                        pOutput.accept(ModsItems.RAW_SAPPHIRE.get());
                     })
                     .build());
 
@@ -144,31 +144,31 @@ public class ModCreativeModTabs {
 | `DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MOD_ID)` | יוצר דף רישום דחוי (deferred) ל-Creative Tabs |
 | `CREATIVE_MODE_TABS.register("tutorial_tab", ...)` | רושם tab חדש עם המזהה `tutorial_tab` |
 | `CreativeModeTab.builder()` | בונה (builder) את ה-tab החדש |
-| `.icon(() -> new ItemStack(ModItems.SAPPHIRE.get()))` | קובע את הפריט שיופיע כאייקון ב-tab |
+| `.icon(() -> new ItemStack(ModsItems.SAPPHIRE.get()))` | קובע את הפריט שיופיע כאייקון ב-tab |
 | `.title(Component.translatable("creativetab.tutorial_tab"))` | שם ה-tab — יתורגם מ-`en_us.json` |
 | `.displayItems((pParameters, pOutput) -> { ... })` | לוגיקה שמוסיפה פריטים ל-tab כאשר הוא נטען |
-| `pOutput.accept(ModItems.SAPPHIRE.get());` | מוסיף את ה-Sapphire |
-| `pOutput.accept(Items.DIAMOND);` | מוסיף גם יהלום רגיל כדוגמה |
+| `pOutput.accept(ModsItems.SAPPHIRE.get());` | מוסיף את ה-Sapphire |
+
 | `.build()` | בונה את ה-tab |
 | `CREATIVE_MODE_TABS.register(eventBus)` | הרישום בפועל לאוטובוס |
 
 ---
 
-## מחלקת ModItems.java
+## מחלקת ModsItems.java
 
 <div dir="ltr">
 
 ```java
-package net.kaupenjoe.tutorialmod.item;
+package net.bullettrain.tutorialmod.item;
 
-import net.kaupenjoe.tutorialmod.TutorialMod;
+import net.bullettrain.tutorialmod.TutorialMod;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-public class ModItems {
+public class ModsItems {
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(ForgeRegistries.ITEMS, TutorialMod.MOD_ID);
 

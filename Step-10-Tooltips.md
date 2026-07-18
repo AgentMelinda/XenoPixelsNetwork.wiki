@@ -26,7 +26,7 @@
 <div dir="ltr">
 
 ```java
-package net.kaupenjoe.tutorialmod.block.custom;
+package net.bullettrain.tutorialmod.block.custom;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;

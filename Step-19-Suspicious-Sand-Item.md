@@ -30,7 +30,7 @@
 <div dir="ltr">
 
 ```java
-package net.kaupenjoe.tutorialmod.loot;
+package net.bullettrain.tutorialmod.loot;
 
 import com.google.common.base.Suppliers;
 import com.mojang.serialization.Codec;
@@ -117,7 +117,7 @@ public static final RegistryObject<Codec<? extends IGlobalLootModifier>> ADD_SUS
 
 ```java
 add("metal_detector_from_suspicious_sand", new AddSusSandItemModifier(new LootItemCondition[] {
-        new LootTableIdCondition.Builder(new ResourceLocation("minecraft:archaeology/desert_pyramid")).build() }, ModItems.METAL_DETECTOR.get()));
+        new LootTableIdCondition.Builder(new ResourceLocation("minecraft:archaeology/desert_pyramid")).build() }, ModsItems.METAL_DETECTOR.get()));
 ```
 
 </div>
@@ -126,7 +126,7 @@ add("metal_detector_from_suspicious_sand", new AddSusSandItemModifier(new LootIt
 | שורה | הסבר |
 |---|---|
 | `"minecraft:archaeology/desert_pyramid"` | loot table של suspicious sand ב-desert pyramid |
-| `ModItems.METAL_DETECTOR.get()` | הפריט שנוסיף |
+| `ModsItems.METAL_DETECTOR.get()` | הפריט שנוסיף |
 
 ---
 

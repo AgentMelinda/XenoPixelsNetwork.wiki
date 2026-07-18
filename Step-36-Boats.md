@@ -12,7 +12,7 @@
 | `entity/custom/ModBoatEntity.java` + `ModChestBoatEntity.java` | הישויות של הסירה |
 | `entity/client/ModBoatRenderer.java` + `ModModelLayers.java` | רינדורר ושכבות מודל |
 | `item/custom/ModBoatItem.java` | הפריט שיוצר את הסירה בלחיצה |
-| `item/ModItems.java` + `ModCreativeModTabs.java` | רישום פריטי הסירה |
+| `item/ModsItems.java` + `ModCreativeModTabs.java` | רישום פריטי הסירה |
 | `TutorialMod.java` + `ModEventBusClientEvents.java` | רישום רינדוררים ושכבות |
 
 > המודלים, ה-lang והמרקמים (`textures/entity/boat/pine.png`, `chest_boat/pine.png`) נוצרים אוטומטית ע"י ה-Data Generator.
@@ -36,7 +36,7 @@ public class ModBoatEntity extends Boat {
 
     @Override
     public Item getDropItem() {
-        return switch (getModVariant()) { case PINE -> ModItems.PINE_BOAT.get(); };
+        return switch (getModVariant()) { case PINE -> ModsItems.PINE_BOAT.get(); };
     }
 
     public void setVariant(Type pVariant) { this.entityData.set(DATA_ID_TYPE, pVariant.ordinal()); }

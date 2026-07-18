@@ -12,7 +12,7 @@
 | `block/custom/ModStandingSignBlock.java` ועוד 3 בלוקים | בלוקי שלט שיורשים מ-Standing/Wall/Hanging Sign |
 | `block/entity/ModSignBlockEntity.java` + `ModHangingSignBlockEntity.java` | ה-BE ששומר טקסט שלט |
 | `block/entity/ModBlockEntities.java` | רישום שני ה-BE |
-| `item/ModItems.java` + `ModCreativeModTabs.java` | פריטי שלט (SignItem / HangingSignItem) |
+| `item/ModsItems.java` + `ModCreativeModTabs.java` | פריטי שלט (SignItem / HangingSignItem) |
 | `event/ModEventBusClientEvents.java` | רישום רינדוררים לשלטים |
 | `TutorialMod.java` | `Sheets.addWoodType(ModWoodTypes.PINE)` |
 
@@ -106,7 +106,7 @@ public static final RegistryObject<BlockEntityType<ModHangingSignBlockEntity>> M
 
 ## הפריטים והרינדוררים
 
-ב-`ModItems` נרשמו פריטי שלט:
+ב-`ModsItems` נרשמו פריטי שלט:
 <div dir="ltr">
 
 ```java

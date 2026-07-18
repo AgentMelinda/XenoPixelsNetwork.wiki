@@ -20,9 +20,9 @@
 <div dir="ltr">
 
 ```java
-package net.kaupenjoe.tutorialmod.entity.ai;
+package net.bullettrain.tutorialmod.entity.ai;
 
-import net.kaupenjoe.tutorialmod.entity.custom.RhinoEntity;
+import net.bullettrain.tutorialmod.entity.custom.RhinoEntity;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;

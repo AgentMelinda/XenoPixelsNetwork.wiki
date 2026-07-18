@@ -41,9 +41,9 @@
 <div dir="ltr">
 
 ```java
-package net.kaupenjoe.tutorialmod.datagen;
+package net.bullettrain.tutorialmod.datagen;
 
-import net.kaupenjoe.tutorialmod.TutorialMod;
+import net.bullettrain.tutorialmod.TutorialMod;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
@@ -98,10 +98,10 @@ public class DataGenerators {
 <div dir="ltr">
 
 ```java
-package net.kaupenjoe.tutorialmod.datagen;
+package net.bullettrain.tutorialmod.datagen;
 
-import net.kaupenjoe.tutorialmod.TutorialMod;
-import net.kaupenjoe.tutorialmod.block.ModBlocks;
+import net.bullettrain.tutorialmod.TutorialMod;
+import net.bullettrain.tutorialmod.block.ModBlocks;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.client.model.generators.BlockStateProvider;
@@ -148,10 +148,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
 <div dir="ltr">
 
 ```java
-package net.kaupenjoe.tutorialmod.datagen;
+package net.bullettrain.tutorialmod.datagen;
 
-import net.kaupenjoe.tutorialmod.TutorialMod;
-import net.kaupenjoe.tutorialmod.item.ModItems;
+import net.bullettrain.tutorialmod.TutorialMod;
+import net.bullettrain.tutorialmod.item.ModsItems;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -167,11 +167,11 @@ public class ModItemModelProvider extends ItemModelProvider {
 
     @Override
     protected void registerModels() {
-        simpleItem(ModItems.SAPPHIRE);
-        simpleItem(ModItems.RAW_SAPPHIRE);
-        simpleItem(ModItems.METAL_DETECTOR);
-        simpleItem(ModItems.PINE_CONE);
-        simpleItem(ModItems.STRAWBERRY);
+        simpleItem(ModsItems.SAPPHIRE);
+        simpleItem(ModsItems.RAW_SAPPHIRE);
+        simpleItem(ModsItems.METAL_DETECTOR);
+        simpleItem(ModsItems.PINE_CONE);
+        simpleItem(ModsItems.STRAWBERRY);
     }
 
     private ItemModelBuilder simpleItem(RegistryObject<Item> item) {
@@ -189,7 +189,7 @@ public class ModItemModelProvider extends ItemModelProvider {
 |---|---|
 | `extends ItemModelProvider` | יורש ממחלקה שיודעת ליצור item models |
 | `registerModels()` | מתודה שקורית ליצירת כל ה-item models |
-| `simpleItem(ModItems.SAPPHIRE)` | יוצר model פשוט לפריט |
+| `simpleItem(ModsItems.SAPPHIRE)` | יוצר model פשוט לפריט |
 | `withExistingParent(item.getId().getPath(), new ResourceLocation("item/generated"))` | משתמש במודל `item/generated` כבסיס |
 | `.texture("layer0", ...)` | קובע את הטקסטורה ל-layer0 |
 
@@ -200,11 +200,11 @@ public class ModItemModelProvider extends ItemModelProvider {
 <div dir="ltr">
 
 ```java
-package net.kaupenjoe.tutorialmod.datagen;
+package net.bullettrain.tutorialmod.datagen;
 
-import net.kaupenjoe.tutorialmod.TutorialMod;
-import net.kaupenjoe.tutorialmod.block.ModBlocks;
-import net.kaupenjoe.tutorialmod.item.ModItems;
+import net.bullettrain.tutorialmod.TutorialMod;
+import net.bullettrain.tutorialmod.block.ModBlocks;
+import net.bullettrain.tutorialmod.item.ModsItems;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
@@ -217,7 +217,7 @@ import java.util.function.Consumer;
 
 public class ModRecipeProvider extends RecipeProvider implements IConditionBuilder {
     private static final List<ItemLike> SAPPHIRE_SMELTABLES = List.of(
-            ModItems.RAW_SAPPHIRE.get(),
+            ModsItems.RAW_SAPPHIRE.get(),
             ModBlocks.SAPPHIRE_ORE.get(),
             ModBlocks.DEEPSLATE_SAPPHIRE_ORE.get(),
             ModBlocks.NETHER_SAPPHIRE_ORE.get(),
@@ -229,18 +229,18 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
 
     @Override
     protected void buildRecipes(Consumer<FinishedRecipe> pWriter) {
-        oreSmelting(pWriter, SAPPHIRE_SMELTABLES, RecipeCategory.MISC, ModItems.SAPPHIRE.get(), 0.25f, 200, "sapphire");
-        oreBlasting(pWriter, SAPPHIRE_SMELTABLES, RecipeCategory.MISC, ModItems.SAPPHIRE.get(), 0.25f, 100, "sapphire");
+        oreSmelting(pWriter, SAPPHIRE_SMELTABLES, RecipeCategory.MISC, ModsItems.SAPPHIRE.get(), 0.25f, 200, "sapphire");
+        oreBlasting(pWriter, SAPPHIRE_SMELTABLES, RecipeCategory.MISC, ModsItems.SAPPHIRE.get(), 0.25f, 100, "sapphire");
 
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.SAPPHIRE_BLOCK.get())
                 .pattern("SSS")
                 .pattern("SSS")
                 .pattern("SSS")
-                .define('S', ModItems.SAPPHIRE.get())
-                .unlockedBy(getHasName(ModItems.SAPPHIRE.get()), has(ModItems.SAPPHIRE.get()))
+                .define('S', ModsItems.SAPPHIRE.get())
+                .unlockedBy(getHasName(ModsItems.SAPPHIRE.get()), has(ModsItems.SAPPHIRE.get()))
                 .save(pWriter);
 
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.SAPPHIRE.get(), 9)
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModsItems.SAPPHIRE.get(), 9)
                 .requires(ModBlocks.SAPPHIRE_BLOCK.get())
                 .unlockedBy(getHasName(ModBlocks.SAPPHIRE_BLOCK.get()), has(ModBlocks.SAPPHIRE_BLOCK.get()))
                 .save(pWriter);
@@ -281,7 +281,7 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
 | `oreBlasting(...)` | יוצר מתכוני blasting עבור כל פריט ברשימה |
 | `ShapedRecipeBuilder.shaped(...)` | בונה מתכן shapedrogrammatically |
 | `.pattern("SSS")` | שורות המתכון |
-| `.define('S', ModItems.SAPPHIRE.get())` | מגדיר את הסמל `S` כפריט Sapphire |
+| `.define('S', ModsItems.SAPPHIRE.get())` | מגדיר את הסמל `S` כפריט Sapphire |
 | `.unlockedBy(getHasName(...), has(...))` | קובע תנאי לפתיחת המתכון (יש לפריט) |
 | `ShapelessRecipeBuilder.shapeless(...)` | בונה מתכן shapelessrogrammatically |
 | `oreCooking(...)` | מתודת עזר שיוצרת כל המתכונים |
@@ -293,9 +293,9 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
 <div dir="ltr">
 
 ```java
-package net.kaupenjoe.tutorialmod.datagen;
+package net.bullettrain.tutorialmod.datagen;
 
-import net.kaupenjoe.tutorialmod.datagen.loot.ModBlockLootTables;
+import net.bullettrain.tutorialmod.datagen.loot.ModBlockLootTables;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
@@ -329,10 +329,10 @@ public class ModLootTableProvider {
 <div dir="ltr">
 
 ```java
-package net.kaupenjoe.tutorialmod.datagen.loot;
+package net.bullettrain.tutorialmod.datagen.loot;
 
-import net.kaupenjoe.tutorialmod.block.ModBlocks;
-import net.kaupenjoe.tutorialmod.item.ModItems;
+import net.bullettrain.tutorialmod.block.ModBlocks;
+import net.bullettrain.tutorialmod.item.ModsItems;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.flag.FeatureFlags;
@@ -360,13 +360,13 @@ public class ModBlockLootTables extends BlockLootSubProvider {
         this.dropSelf(ModBlocks.SOUND_BLOCK.get());
 
         this.add(ModBlocks.SAPPHIRE_ORE.get(),
-                block -> createCopperLikeOreDrops(ModBlocks.SAPPHIRE_ORE.get(), ModItems.RAW_SAPPHIRE.get()));
+                block -> createCopperLikeOreDrops(ModBlocks.SAPPHIRE_ORE.get(), ModsItems.RAW_SAPPHIRE.get()));
         this.add(ModBlocks.DEEPSLATE_SAPPHIRE_ORE.get(),
-                block -> createCopperLikeOreDrops(ModBlocks.DEEPSLATE_SAPPHIRE_ORE.get(), ModItems.RAW_SAPPHIRE.get()));
+                block -> createCopperLikeOreDrops(ModBlocks.DEEPSLATE_SAPPHIRE_ORE.get(), ModsItems.RAW_SAPPHIRE.get()));
         this.add(ModBlocks.NETHER_SAPPHIRE_ORE.get(),
-                block -> createCopperLikeOreDrops(ModBlocks.NETHER_SAPPHIRE_ORE.get(), ModItems.RAW_SAPPHIRE.get()));
+                block -> createCopperLikeOreDrops(ModBlocks.NETHER_SAPPHIRE_ORE.get(), ModsItems.RAW_SAPPHIRE.get()));
         this.add(ModBlocks.END_STONE_SAPPHIRE_ORE.get(),
-                block -> createCopperLikeOreDrops(ModBlocks.END_STONE_SAPPHIRE_ORE.get(), ModItems.RAW_SAPPHIRE.get()));
+                block -> createCopperLikeOreDrops(ModBlocks.END_STONE_SAPPHIRE_ORE.get(), ModsItems.RAW_SAPPHIRE.get()));
     }
 
     protected LootTable.Builder createCopperLikeOreDrops(Block pBlock, Item item) {
@@ -406,11 +406,11 @@ public class ModBlockLootTables extends BlockLootSubProvider {
 <div dir="ltr">
 
 ```java
-package net.kaupenjoe.tutorialmod.datagen;
+package net.bullettrain.tutorialmod.datagen;
 
-import net.kaupenjoe.tutorialmod.TutorialMod;
-import net.kaupenjoe.tutorialmod.block.ModBlocks;
-import net.kaupenjoe.tutorialmod.util.ModTags;
+import net.bullettrain.tutorialmod.TutorialMod;
+import net.bullettrain.tutorialmod.block.ModBlocks;
+import net.bullettrain.tutorialmod.util.ModTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;

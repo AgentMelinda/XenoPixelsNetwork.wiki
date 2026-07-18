@@ -15,7 +15,7 @@
 | קבצים חדשים/ששונו | תיאור |
 |---|---|
 | `custom/ModArmorItem.java` | מחלקה מותאמת עם `onArmorTick` |
-| `ModItems.java` | `SAPPHIRE_HELMET` עכשיו משתמש ב-`ModArmorItem` |
+| `ModsItems.java` | `SAPPHIRE_HELMET` עכשיו משתמש ב-`ModArmorItem` |
 
 ---
 
@@ -24,10 +24,10 @@
 <div dir="ltr">
 
 ```java
-package net.kaupenjoe.tutorialmod.item.custom;
+package net.bullettrain.tutorialmod.item.custom;
 
 import com.google.common.collect.ImmutableMap;
-import net.kaupenjoe.tutorialmod.item.ModArmorMaterials;
+import net.bullettrain.tutorialmod.item.ModArmorMaterials;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
@@ -121,7 +121,7 @@ public class ModArmorItem extends ArmorItem {
 
 ---
 
-## שינוי ב-`ModItems.java`
+## שינוי ב-`ModsItems.java`
 
 <div dir="ltr">
 

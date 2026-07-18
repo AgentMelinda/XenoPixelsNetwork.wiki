@@ -30,7 +30,7 @@
 <div dir="ltr">
 
 ```java
-import net.kaupenjoe.tutorialmod.block.custom.SoundBlock;
+import net.bullettrain.tutorialmod.block.custom.SoundBlock;
 // ...
 
 public static final RegistryObject<Block> SOUND_BLOCK = registerBlock("sound_block",
@@ -42,7 +42,7 @@ public static final RegistryObject<Block> SOUND_BLOCK = registerBlock("sound_blo
 
 | שורה | הסבר |
 |---|---|
-| `import net.kaupenjoe.tutorialmod.block.custom.SoundBlock;` | מייבא את מחלקת הבלוק המותאמת |
+| `import net.bullettrain.tutorialmod.block.custom.SoundBlock;` | מייבא את מחלקת הבלוק המותאמת |
 | `new SoundBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK))` | יוצר בלוק חדש המח לקוח ממאפייני הברזל |
 
 ---
@@ -52,7 +52,7 @@ public static final RegistryObject<Block> SOUND_BLOCK = registerBlock("sound_blo
 <div dir="ltr">
 
 ```java
-package net.kaupenjoe.tutorialmod.block.custom;
+package net.bullettrain.tutorialmod.block.custom;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
