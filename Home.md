@@ -111,6 +111,7 @@
 | [תמיכת Addon ל-DragonMineZ](Advanced-02-DragonMineZ) | חיבור למוד DMZ |
 | [Elementa GUI](Advanced-03-Elementa-GUI) | ספריית ממשק דקלרטיבית |
 | [פתרון קריסת Mixin](Advanced-04-Mixin-Fix) | `MixinTransformerError` של VS |
+| [מעבר ל-Registrate](Advanced-05-Registrate) | רישום fluent + פחות JSON ידני |
 
 ---
 
