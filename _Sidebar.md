@@ -67,5 +67,6 @@
 - [Elementa GUI](Advanced-03-Elementa-GUI)
 - [פתרון Mixin](Advanced-04-Mixin-Fix)
 - [Registrate (פחות JSON)](Advanced-05-Registrate)
+- [מערכת אירועים (Events)](Advanced-06-Forge-Events)
 
 </div>
